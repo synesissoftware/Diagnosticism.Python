@@ -1,7 +1,7 @@
 # Diagnosticism.Python - Changes <!-- omit in toc -->
 
 
-## 0.18.2 - 20th November 2026
+## 0.18.2 - 14th December 2026
 
 * fixes:
   * `enable_tracing()` now returns the previous enable value;
