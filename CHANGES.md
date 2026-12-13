@@ -1,7 +1,7 @@
 # Diagnosticism.Python - Changes <!-- omit in toc -->
 
 
-## 0.19.0 - 22nd November 2026
+## 0.19.0 - 16th December 2026
 
 * functionality:
   * logging and tracing take their enable flags, the logging threshold, and the flush threshold from the environment, preferring `DIAGNOSTICISM_*`, then `SIS_*`, then the generic name;
@@ -13,13 +13,13 @@
   * **INSTALL.md** and **FAQ.md** cover `set_log_logger()` and the environment variable names;
 
 
-## 0.18.3 - 21st November 2026
+## 0.18.3 - 15th December 2026
 
 * fixes:
   * logging and tracing hold one lock across the enable flag, the log filter, and the line write;
 
 
-## 0.18.2 - 20th November 2026
+## 0.18.2 - 14th December 2026
 
 * fixes:
   * `enable_tracing()` now returns the previous enable value;
