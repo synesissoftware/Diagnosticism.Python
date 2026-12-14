@@ -1,6 +1,12 @@
 # Diagnosticism.Python - Changes <!-- omit in toc -->
 
 
+## 0.18.3 - 15th December 2026
+
+* fixes:
+  * logging and tracing hold one lock across the enable flag, the log filter, and the line write;
+
+
 ## 0.18.2 - 14th December 2026
 
 * fixes:
