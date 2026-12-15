@@ -1,15 +1,19 @@
 #! /usr/bin/env python3
 
+from diagnosticism.logging import set_log_logger
 from diagnosticism.program_name import set_program_name
 from diagnosticism.tracing import (
+    _apply_tracing_environment,
     dbg,
     enable_tracing,
     func,
+    is_tracing_enabled,
     line,
     trace,
     tracefunc,
 )
 import inspect
+import logging as stdlib_logging
 import sys
 
 from diagnosticism.internal import _basename
@@ -38,6 +42,19 @@ def f1():
 def f2():
 
     return "f2-result"
+
+
+class _ListHandler(stdlib_logging.Handler):
+
+    def __init__(self):
+
+        stdlib_logging.Handler.__init__(self)
+
+        self.records = []
+
+    def emit(self, record):
+
+        self.records.append(record)
 
 
 class Trace_tester(unittest.TestCase):
@@ -269,3 +286,59 @@ class Trace_tester(unittest.TestCase):
             finally:
 
                 enable_tracing(tracing_enabled)
+
+
+    def test_ENABLE_TRACING_PREFERS_DIAGNOSTICISM_THEN_FALLS_THROUGH(self):
+
+        previous = is_tracing_enabled()
+
+        try:
+
+            with patch.dict('os.environ', {
+                'DIAGNOSTICISM_ENABLE_TRACING': 'yes',
+                'ENABLE_TRACING': 'no',
+            }):
+
+                _apply_tracing_environment()
+
+                self.assertTrue(is_tracing_enabled())
+
+            with patch.dict('os.environ', {
+                'DIAGNOSTICISM_ENABLE_TRACING': 'maybe',
+                'ENABLE_TRACING': 'no',
+            }):
+
+                _apply_tracing_environment()
+
+                self.assertFalse(is_tracing_enabled())
+        finally:
+
+            enable_tracing(True if previous else False)
+
+
+    def test__trace__ROUTES_TO_STANDARD_LOGGER_AT_DEBUG(self):
+
+        handler = _ListHandler()
+        logger = stdlib_logging.getLogger('diagnosticism.test.trace_routes')
+        logger.addHandler(handler)
+        logger.setLevel(stdlib_logging.DEBUG)
+        logger.propagate = False
+
+        def f():
+
+            trace()
+
+        previous_tracing = enable_tracing(True)
+        previous_logger = set_log_logger(logger)
+
+        try:
+
+            f()
+
+            self.assertEqual([stdlib_logging.DEBUG], [r.levelno for r in handler.records])
+            self.assertIn('f()', handler.records[0].getMessage())
+        finally:
+
+            set_log_logger(previous_logger)
+            logger.removeHandler(handler)
+            enable_tracing(previous_tracing)

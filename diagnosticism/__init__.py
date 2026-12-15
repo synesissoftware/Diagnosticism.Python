@@ -9,7 +9,7 @@ __email__       =   'matthew@synesis.com.au'
 __license__     =   'BSD-3-Clause'
 __maintainer__  =   'Matt Wilson'
 __status__      =   'Beta'
-__version__     =   '0.18.3'
+__version__     =   '0.19.0'
 
 from .contingent_reporting import (
     abort,
@@ -26,6 +26,7 @@ from .logging import (
     is_severity_logged,
     log,
     set_log_filter,
+    set_log_logger,
 )
 from .program_name import (
     get_program_name,
@@ -124,6 +125,7 @@ __all__ = [
     'report',
     'set_default_trailing_prompt',
     'set_log_filter',
+    'set_log_logger',
     'set_program_name',
     'severity_to_string',
     'trace',

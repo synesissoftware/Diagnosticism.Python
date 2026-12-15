@@ -2,6 +2,7 @@
 
 | Date                | News Item                                                                                                      | Details |
 | ------------------- | -------------------------------------------------------------------------------------------------------------- | ------- |
+| 16th December 2026  | [**Diagnosticism.Python** 0.19.0](https://github.com/synesissoftware/Diagnosticism.Python/releases/tag/0.19.0) | Environment levels; `set_log_logger()` |
 | 15th December 2026  | [**Diagnosticism.Python** 0.18.3](https://github.com/synesissoftware/Diagnosticism.Python/releases/tag/0.18.3) | Locked log emit |
 | 14th December 2026  | [**Diagnosticism.Python** 0.18.2](https://github.com/synesissoftware/Diagnosticism.Python/releases/tag/0.18.2) | `tracefunc` repairs; one version string; CI on macOS and Windows; **INSTALL.md** and **FAQ.md** |
 | 14th September 2026 | [**Diagnosticism.Python** 0.18.1](https://github.com/synesissoftware/Diagnosticism.Python/releases/tag/0.18.1) | Packaging / CI modernisation |

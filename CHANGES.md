@@ -1,6 +1,18 @@
 # Diagnosticism.Python - Changes <!-- omit in toc -->
 
 
+## 0.19.0 - 16th December 2026
+
+* functionality:
+  * logging and tracing take their enable flags, the logging threshold, and the flush threshold from the environment, preferring `DIAGNOSTICISM_*`, then `SIS_*`, then the generic name;
+  * added `set_log_logger()`, which sends `log()`, `warn()`, `trace()`, and `dbg()` records without an explicit `file` to a standard `logging` logger;
+  * `trace()`, `dbg()`, and `dbgfl()` still use Diagnosticism `TRACE`; when routed to a standard logger they are received as `DEBUG`;
+  * added **examples/set_log_logger.py**;
+* documentation and boilerplate:
+  * **TODO.md** records the standard `logging` bridge as done, and keeps **Pantheios.Python** open;
+  * **INSTALL.md** and **FAQ.md** cover `set_log_logger()` and the environment variable names;
+
+
 ## 0.18.3 - 15th December 2026
 
 * fixes:
